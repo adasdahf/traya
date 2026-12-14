@@ -1,3 +1,4 @@
+*.layout
 *.exe
 *.o
 *.out
