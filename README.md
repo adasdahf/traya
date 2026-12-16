@@ -149,7 +149,7 @@ Sekarang kita tarik folder kelompok dari GitHub ke laptopmu *(cukup dilakukan 1 
 
 4. Unduh (*clone*) repositori kelompok kita dengan mengetik:
    ```bash
-   git clone [https://github.com/adasdahf/traya.git](https://github.com/adasdahf/traya.git)
+   git clone https://github.com/adasdahf/traya.git
    ```
    *(Jika muncul jendela pop-up login GitHub di browser, cukup klik **Sign in with your browser** $\rightarrow$ **Authorize**).*
 
@@ -168,7 +168,7 @@ Untuk mengambil pembaruan dari teman atau mengirim kode buatanmu ke GitHub, cuku
 ### 2. Setelah Selesai Mengedit / Menambah Kode (Kirim ke GitHub)
 1. Buka panel **Source Control** (`Ctrl + Shift + G`). Semua file yang baru kamu buat atau ubah akan muncul di bawah tulisan **Changes**.
 2. Arahkan kursor ke tulisan **Changes**, lalu klik ikon tanda tambah **`+`** (*Stage All Changes*).
-3. Ketik catatan singkat tentang apa yang kamu kerjakan di kotak **Message** di atasnya *(contoh: `Menambahkan fitur input laporan pada project/main.cpp`)*.
+3. Ketik catatan singkat tentang apa yang kamu kerjakan di kotak **Message** di atasnya *(contoh: `Menambahkan fitur input laporan pada project/kampus-care/src/main.cpp`)*.
 4. Klik tombol biru **Commit**.
 5. Setelah tombol berubah menjadi **Sync Changes** (atau **Push**), klik tombol tersebut untuk mengirim kodemu ke GitHub. Selesai!
 
@@ -178,20 +178,26 @@ Untuk mengambil pembaruan dari teman atau mengirim kode buatanmu ke GitHub, cuku
 
 ```text
 traya/
-├── README.md          # Panduan instalasi & alur kerja yang sedang kamu baca
-├── .gitignore         # File otomatis yang memblokir file *.exe dan *.o
-├── project/           # Ruang kerja utama Project Akhir (Sistem Pelaporan Kerusakan Fasilitas Kampus)
-│   ├── main.cpp
-│   └── Sistem Pelaporan Kerusakan Fasilitas Kampus.dev
-└── report/            # Gudang arsip mentahan laporan praktikum (bab-03 s.d. bab15)
-    ├── bab-03 s.d. bab-08/   # Berisi: images/ (gambar soal), locale/ (.docx & .pdf), source/ (.cpp)
-    ├── bab-09 s.d. bab14/    # Berisi: images/ (gambar soal) & source/ (.cpp)
-    └── bab15/                # Berisi: program1/, program2/, program3/ (main.cpp)
+├── README.md                          # Panduan instalasi & alur kerja yang sedang kamu baca
+├── .gitignore                         # File otomatis yang memblokir file *.exe, *.o, dan *.layout
+├── project/                           # Ruang kerja utama Project Akhir (Sistem Pelaporan Kerusakan Fasilitas Kampus)
+│   ├── kampus-care/                   # Folder inti aplikasi C++ kampus-care
+│   │   ├── src/
+│   │   │   └── main.cpp               # Kode sumber utama C++
+│   │   └── data/
+│   │       └── laporan.txt            # Database lokal File I/O penyimpanan data laporan
+│   ├── notulen/                       # Arsip notulen rapat & pembagian tugas kelompok
+│   ├── rules/                         # Aturan teknis, standar koding, & kesepakatan tim
+│   └── info.txt                       # Catatan informasi singkat proyek
+└── report/                            # Gudang arsip mentahan laporan praktikum (bab-03 s.d. bab15)
+    ├── bab-03 s.d. bab-08/            # Berisi: images/ (gambar soal), locale/ (.docx & .pdf), source/ (.cpp)
+    ├── bab-09 s.d. bab14/             # Berisi: images/ (gambar soal) & source/ (.cpp)
+    └── bab15/                         # Berisi: program1/, program2/, program3/ (main.cpp)
 ```
 
-- **Fokus Kerja di Folder `project/`:** Seluruh pengembangan aplikasi **Sistem Pelaporan Kerusakan Fasilitas Kampus** dilakukan di dalam folder `project/` (khususnya file `main.cpp`). Jika kamu lebih terbiasa menggunakan **Dev-C++**, kamu boleh membuka file `Sistem Pelaporan Kerusakan Fasilitas Kampus.dev` di Dev-C++ untuk mengedit kode, lalu tetap gunakan VS Code (Tahap 6) untuk **Commit & Push** ke GitHub.
+- **Fokus Kerja di Folder `project/kampus-care/`:** Seluruh pengembangan kode aplikasi **Sistem Pelaporan Kerusakan Fasilitas Kampus** dilakukan terpusat di dalam `project/kampus-care/src/main.cpp`, sedangkan penyimpanan data File I/O diarahkan ke `project/kampus-care/data/laporan.txt`. Gunakan **VS Code** secara seragam untuk menulis, menjalankan kode, dan melakukan **Commit & Push** ke GitHub (mengikuti Tahap 6) agar struktur folder tim tetap bersih.
 - **Aturan Folder `report/` (Arsip Mentahan):** Folder ini berfungsi sebagai perpustakaan bahan praktikum dari `bab-03` hingga `bab15`. Jika butuh mengambil mentahan `.cpp`, gambar soal, atau format laporan `.docx`, **salin (*copy-paste*)** file tersebut ke folder lain di luar `traya` agar arsip asli di GitHub tidak berubah atau tertimpa.
-- **Jangan unggah file `.exe` atau `.o`:** File hasil *compile* sudah otomatis diblokir oleh `.gitignore` karena setiap laptop wajib mengompilasi ulang kodenya masing-masing.
+- **Jaga Kebersihan Repository dari File Hasil Build & Dev-C++:** File kompilasi (`*.exe`, `*.o`) serta konfigurasi tata letak (`*.layout`) sudah otomatis diblokir oleh `.gitignore`. Selain itu, pastikan tidak mengunggah atau menyisakan file proyek bawaan Dev-C++ (`.dev`, `.layout`, dan `Makefile.win`) di dalam folder proyek agar repository hanya berisi kode sumber C++ dan dokumen kerja tim.
 
 ---
 
